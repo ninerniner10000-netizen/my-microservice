@@ -1,18 +1,16 @@
 name: My Microservice Pipeline
 
-# 1. When should this run? 
 on:
   push:
-    branches: [ main ] # Run every time I push code to the 'main' branch
+    branches: [ main ] 
 
-# 2. What should the robot do?
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest # Give the robot a fresh Linux computer to work on
+    runs-on: ubuntu-latest 
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v3 # The robot downloads your code from GitHub
+        uses: actions/checkout@v3 
 
       - name: Setup Node.js
         uses: actions/setup-node@v3
@@ -22,13 +20,12 @@ jobs:
       - name: Install and Test
         run: |
           npm install
-          npm test # This runs the "test" script we put in your package.json
+          npm test
 
       - name: Build Docker Image
         run: docker build -t my-microservice-app .
         
       - name: Log in to Docker Hub
-        # This uses "Secrets" so your password isn't visible to the public
         run: echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
 
       - name: Push to Docker Hub
